@@ -1,0 +1,16 @@
+body {
+    background: rgb(35, 35, 35);
+}
+
+main {
+    color: rgb(234, 234, 234);
+}
+
+main p {
+    color: rgb(234, 234, 234);
+    text-align: left;
+    margin-left: 10%;
+    margin-top: 35px;
+    font-size: 30px;
+}
+

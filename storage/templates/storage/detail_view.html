@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang='ru'>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=2.0, maximum-scale=3.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title> Информация о цитате </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'storage/css/detail_view.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css">
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+
+<body>
+    <!-- Фиксированная кнопка "Назад" -->
+    <a href="{% url 'storage_home' %}" class="btn btn-warning position-fixed top-0 end-0 m-3">
+        <i class="fa-solid fa-arrow-left"></i> Назад</a>
+
+    <main class="container mt-5">  <!-- container для отступов -->
+        <p><i class="fa-solid fa-clipboard"></i> Текст цитаты:</p>
+        <p> {{ full_quote.content }} </p>
+        <p><i class="fa-solid fa-circle-user"></i> Источник: {{ full_quote.source }}</p>
+        <p><i class="fa-solid fa-eye"></i> Просмотры: {{ full_quote.number_of_views }}</p>
+        <p><i class="fa-solid fa-heart"></i> Лайки: {{ full_quote.number_of_likes }}</p>
+        <p><i class="fa-solid fa-calendar"></i> Дата: {{ full_quote.date }}</p>
+        <p><i class="fa-solid fa-star"></i> Вес: {{ full_quote.weight }}</p>
+    </main>
+</body>
+</html>

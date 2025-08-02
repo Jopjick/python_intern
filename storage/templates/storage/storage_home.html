@@ -1,0 +1,25 @@
+{% extends 'main/layout.html' %}       
+
+{% block title_text %}Лучшие цитаты{% endblock %}
+
+{% block body_text %}
+
+<div class="features">
+    <h1>Самые популярные цитаты</h1>
+    {% if examples%}
+        {% for element in examples%}
+            <div class="alert alert-warning d-flex justify-content-between align-items-center">
+                <div class="storage_elements flex-grow-1">
+                    <a> {{ element }} </a><br>
+                    <a>Количество просмотров: {{ element.number_of_views }} <i class="fa-solid fa-eye"></i> / Количество лайков: {{ element.number_of_likes }} <i class="fa-solid fa-heart"></i> </a>
+                </div>
+                <a href="{% url 'quote-detail' element.id %}" class="btn btn-warning">Подробнее</a>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <p>В хранилище нет записей</p>
+    {% endif %}
+    
+</div>
+{% endblock %}

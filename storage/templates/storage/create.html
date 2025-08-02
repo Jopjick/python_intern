@@ -1,0 +1,22 @@
+{% extends 'main/layout.html' %}       
+
+{% block title_text %}Форма по добавлению цитаты{% endblock %}
+
+{% block body_text %}
+<h1>Форма по добавлению цитаты</h1>
+<div class="features">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.content }}<br>
+        {{ form.source }}<br>
+        {{ form.date }}<br>
+        {{ form.number_of_likes }}<br>
+        <button class="btn btn-success" type="submit">Добавить статью</button>
+    </form>
+</div>
+<div class="errors">
+    {% for element in error%}
+            {{ element }}<br>
+    {% endfor %}
+</div>
+{% endblock %}

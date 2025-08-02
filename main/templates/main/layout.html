@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang='ru'>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=2.0, maximum-scale=3.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title> {% block title_text %}{% endblock %} </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css">
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+
+<body>
+    <aside>
+        <img src="{% static 'main/img/Me.jpg' %}" width=80% alt="Автор"><br>
+        <span class="logo"> Родин Геннадий </span><br>
+        <span class="info"> Тестовое задание </span>
+        <h3> Навигация </h3>
+        <ul>
+            <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="{% url 'data' %}"><i class="fa-solid fa-star"></i> Информация</a></li>
+            <li><a href="{% url 'storage_home' %}"><i class="fas fa-paperclip"></i> Хранилище</a></li>
+            <a href="{% url 'create' %}"><li><button class="btn btn-info"><i class="fas fa-plus-circle"></i> Добавить запись</li></a>
+        </ul>
+    </aside>
+
+    <main>
+        {% block body_text %}
+        {% endblock %}
+    </main>
+</body>
+</html>

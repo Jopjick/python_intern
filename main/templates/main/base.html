@@ -1,0 +1,32 @@
+{% extends 'main/layout.html' %}       
+
+{% block title_text %}{{ title }}{% endblock %}
+
+{% block body_text %}
+
+    <div class="features">
+        <h1>{{ title }}</h1>
+    </div>
+
+    <div class="alert alert-warning">
+        <p> {{ element }} </p>
+        <p>Кол-во просмотров: {{ element.number_of_views }} <i class="fa-solid fa-eye"></i> Кол-во лайков: {{ element.number_of_likes }} <i class="fa-solid fa-heart"></i> </p>
+    </div>
+
+    <div class="like_dislike">
+        <form method="post" action="{% url 'like' element.id %}">
+            {% csrf_token %}
+            <button type="submit" name="like_button" class="btn btn-primary">
+                <i class="fa-solid fa-thumbs-up"></i> Лайк
+            </button>
+        </form>
+        <form method="post" action="{% url 'dislike' element.id %}">
+            {% csrf_token %}
+            <button type="submit" name="dislike_button" class="btn btn-primary"><i class="fa-solid fa-thumbs-down"></i> Дизлайк
+            </button>
+        </form>
+    </div>
+    <div class="reload">
+        <button type="button" class="btn btn-secondary" onclick="window.location.reload()"><i class="fa-solid fa-rotate-right"></i> Обновить страницу</button>
+    </div>
+{% endblock %}
